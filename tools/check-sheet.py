@@ -72,9 +72,14 @@ def check(page, module, system):
         for gutter in ("auto", "stable"):
             pools.evaluate("(el, value) => el.style.scrollbarGutter = value", gutter)
             assert pools.evaluate("el => el.scrollWidth <= el.clientWidth")
-            assert pools.locator("h2 a").last.evaluate("a => a.getClientRects().length === 1")
+            headings = pools.locator("h2 a")
+            assert headings.evaluate_all("links => links.every(a => a.getClientRects().length === 1)")
+            health, stability = headings.evaluate_all("links => links.map(a => parseFloat(getComputedStyle(a).fontSize))")
+            assert health == stability
+            width = pools.locator("[role=radiogroup]").last.evaluate("el => el.clientWidth")
+            assert 0.12 * width < stability <= 1.2 * size
             assert pools.locator("[role=radio]").evaluate_all("p => new Set(p.map(n => n.offsetLeft)).size === 4")
-    print("Самообладание помещается в одну строку, шкала сохраняет четыре столбца")
+    print("Здоровье и Самообладание одного размера, по одной строке и четыре столбца на шкалу")
 
     buttons = page.locator(".inv-default-input-grid a")
     page.evaluate("""() => {
