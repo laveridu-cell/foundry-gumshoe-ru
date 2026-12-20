@@ -13,7 +13,10 @@ const stage = join(tmp, "module");
 
 try {
   await mkdir(stage);
-  for (const file of ["module.json", "scripts/module.mjs", "scripts/presets.mjs", "lang/ru.json", "NOTICE.md"]) {
+  for (const file of [
+    "module.json", ...manifest.esmodules, "scripts/presets.mjs", ...manifest.styles,
+    ...manifest.languages.map(language => language.path), "NOTICE.md"
+  ]) {
     await cp(file, join(stage, file));
   }
   for (const { name, path } of manifest.packs) {

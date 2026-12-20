@@ -2,7 +2,7 @@
   "id": "foundry-gumshoe-ru",
   "title": "СЫЩИК — русификатор",
   "description": "Русские пресеты «СЫЩИК — Базовые правила» и «Ночные хищники» с отдельными стартовыми библиотеками. Тестовая сборка.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "authors": [
     {
       "name": "laveridu-cell"
@@ -29,12 +29,23 @@
   "esmodules": [
     "scripts/module.mjs"
   ],
+  "styles": [
+    "styles/character.css"
+  ],
   "languages": [
     {
       "lang": "ru",
       "name": "Русский",
       "system": "investigator",
       "path": "lang/ru.json"
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "СЫЩИК [RU]",
+      "sorting": "m",
+      "color": "#7a150a",
+      "packs": ["basic", "basic-npc", "horror", "nba", "nba-npc"]
     }
   ],
   "packs": [

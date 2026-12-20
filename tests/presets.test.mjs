@@ -18,6 +18,14 @@ test("Пакет ограничен investigator и не требует Phenomen
   assert.equal(manifest.languages[0].lang, "ru");
 });
 
+test("Все пять библиотек модуля входят в одну папку СЫЩИК [RU] без повторов", () => {
+  assert.equal(manifest.packFolders.length, 1);
+  const [folder] = manifest.packFolders;
+  assert.equal(folder.name, "СЫЩИК [RU]");
+  assert.deepEqual(folder.packs.toSorted(), ["basic", "basic-npc", "horror", "nba", "nba-npc"]);
+  assert.deepEqual(folder.packs.toSorted(), manifest.packs.map(p => p.name).sort());
+});
+
 test("Два независимых пресета, без применения к миру и замены встроенных", () => {
   const installed = new Map();
   registerPresets({ installPreset: (id, value) => installed.set(id, value) });
@@ -103,7 +111,8 @@ test("Ночные хищники — Связи, Самообладание и 
 
 test("Инструкцию видит только ведущий с русским интерфейсом до явного отказа", async () => {
   const hooks = {}, windows = [], installed = [], writes = [];
-  globalThis.Hooks = { once: (key, fn) => { hooks[key] = fn; } };
+  const register = (key, fn) => { hooks[key] = fn; };
+  globalThis.Hooks = { once: register, on: register };
   globalThis.CONFIG = { Investigator: { installPreset: id => installed.push(id) } };
   globalThis.game = {
     system: { id: "another" }, i18n: { lang: "ru" },

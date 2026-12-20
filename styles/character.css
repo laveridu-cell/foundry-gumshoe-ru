@@ -1,0 +1,11 @@
+/* У PoolTracker имя в заголовке совпадает с aria-label шкалы. Ширину
+   берём у самой шкалы, с учётом отступов и вертикальной прокрутки. */
+.investigator.sheet.actor [data-inv-theme] [data-testid="pool-tracker"]:has(> [role="radiogroup"][aria-label="Самообладание"]) {
+  container-type: inline-size;
+
+  & > h2 {
+    font-size: min(1.15em, 12cqi);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+}
