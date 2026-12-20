@@ -1,0 +1,16 @@
+{
+  "name": "foundry-gumshoe-ru",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "check:release": "python3 tools/check-release.py",
+    "check": "npm test && npm run build && npm run check:release"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "3.0.5"
+  }
+}

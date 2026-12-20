@@ -1,0 +1,58 @@
+name: Проверка и сборка модуля
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - name: Сверить тег и коммит
+        if: github.ref_type == 'tag'
+        run: |
+          npm run check:release -- --tag "$GITHUB_REF_NAME"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "$GITHUB_REF^{commit}")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foundry-gumshoe-ru
+          path: |
+            dist/module.json
+            dist/foundry-gumshoe-ru.zip
+          if-no-files-found: error
+
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: foundry-gumshoe-ru
+          path: dist
+      - name: Создать черновик выпуска без публикации
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+            --title "СЫЩИК — русификатор $GITHUB_REF_NAME" --generate-notes \
+            dist/module.json dist/foundry-gumshoe-ru.zip

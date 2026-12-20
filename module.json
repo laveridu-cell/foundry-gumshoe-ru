@@ -1,0 +1,117 @@
+{
+  "id": "foundry-gumshoe-ru",
+  "title": "СЫЩИК — русификатор",
+  "description": "Русские пресеты «СЫЩИК — Базовые правила» и «Ночные хищники» с отдельными стартовыми библиотеками. Тестовая сборка.",
+  "version": "0.1.2",
+  "authors": [
+    {
+      "name": "laveridu-cell"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "investigator",
+        "type": "system",
+        "compatibility": {
+          "minimum": "10.133",
+          "verified": "10.133",
+          "maximum": "10.133"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/module.mjs"
+  ],
+  "styles": [
+    "styles/character.css"
+  ],
+  "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "system": "investigator",
+      "path": "lang/ru.json"
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "СЫЩИК [RU]",
+      "sorting": "m",
+      "color": "#7a150a",
+      "packs": ["basic", "basic-npc", "horror", "nba", "nba-npc"]
+    }
+  ],
+  "packs": [
+    {
+      "name": "basic",
+      "label": "СЫЩИК — способности сыщика",
+      "path": "packs/basic",
+      "type": "Item",
+      "system": "investigator",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "basic-npc",
+      "label": "СЫЩИК — противники",
+      "path": "packs/basic-npc",
+      "type": "Item",
+      "system": "investigator",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "horror",
+      "label": "СЫЩИК — Самообладание и Психотерапия",
+      "path": "packs/horror",
+      "type": "Item",
+      "system": "investigator",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "nba",
+      "label": "Ночные хищники — способности агента",
+      "path": "packs/nba",
+      "type": "Item",
+      "system": "investigator",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "nba-npc",
+      "label": "Ночные хищники — противники",
+      "path": "packs/nba-npc",
+      "type": "Item",
+      "system": "investigator",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "TRUSTED": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "url": "https://github.com/laveridu-cell/foundry-gumshoe-ru",
+  "bugs": "https://github.com/laveridu-cell/foundry-gumshoe-ru/issues",
+  "manifest": "https://github.com/laveridu-cell/foundry-gumshoe-ru/releases/latest/download/module.json",
+  "download": "https://github.com/laveridu-cell/foundry-gumshoe-ru/releases/download/v0.1.2/foundry-gumshoe-ru.zip"
+}
